@@ -155,3 +155,14 @@ if (BuildForDebug)
 else (BuildForDebug)
     message (STATUS "Flags: ${CMAKE_CXX_FLAGS_RELEASE}")
 endif (BuildForDebug)
+
+
+include(CTest)
+
+option(BUILD_TESTING "Build seq32 unit tests" ON)
+
+if(BUILD_TESTING)
+    enable_testing()
+    find_package(GTest REQUIRED)
+    add_subdirectory(tests)
+endif()
