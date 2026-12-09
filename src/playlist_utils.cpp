@@ -29,3 +29,9 @@ bool calculate_playlist_index(
     next_index = candidate;
     return true;
 }
+
+
+bool playlist_navigation_allowed(bool is_running)
+{
+    return !is_running;
+}

@@ -9,4 +9,6 @@ bool calculate_playlist_index(
     int& next_index
 );
 
+bool playlist_navigation_allowed(bool is_running);
+
 #endif

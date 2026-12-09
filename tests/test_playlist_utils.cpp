@@ -90,3 +90,14 @@ TEST(PlaylistUtils, InvalidCurrentIndex)
     EXPECT_FALSE(calculate_playlist_index(-1, 1, 4, true, next_index));
     EXPECT_EQ(next_index, 42);
 }
+
+TEST(PlaylistUtils, NavigationAllowedWhenStopped)
+{
+    EXPECT_TRUE(playlist_navigation_allowed(false));
+}
+
+
+TEST(PlaylistUtils, NavigationRejectedWhenRunning)
+{
+    EXPECT_FALSE(playlist_navigation_allowed(true));
+}

@@ -27,6 +27,7 @@
 #include "perform.h"
 #include "midifile.h"
 #include "perfedit.h"
+#include "playlist_utils.h"
 
 #include "pixmaps/play2.xpm"
 #include "pixmaps/stop.xpm"
@@ -414,7 +415,7 @@ mainwnd::~mainwnd()
  */
 bool mainwnd::playlist_jump(int jmp, bool a_verify)
 {
-    if(global_is_running)                       // don't allow jump if running
+    if (!playlist_navigation_allowed(global_is_running))
         return false;
     
     bool result = false;
