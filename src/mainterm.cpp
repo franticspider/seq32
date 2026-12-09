@@ -28,6 +28,7 @@
 
 #include "mainterm.h"
 #include "midifile.h"
+#include "playlist_utils.h"
 
 extern bool global_is_running;
 extern bool global_is_modified;
@@ -163,7 +164,7 @@ bool mainterm::open_file(const Glib::ustring& fn)
  */
 bool mainterm::playlist_jump(int jmp, bool a_verify)
 {
-    if(global_is_running)                       // don't allow jump if running
+    if (!playlist_navigation_allowed(global_is_running))
         return false;
     
     bool result = false;
@@ -175,7 +176,7 @@ bool mainterm::playlist_jump(int jmp, bool a_verify)
 
     while(1)
     {
-        if(m_mainperf->set_playlist_index(m_mainperf->get_playlist_index() + jmp))
+        if(m_mainperf->advance_playlist_index(jmp, !a_verify && m_mainperf->get_loop_playlist()))
         {
             if(Glib::file_test(m_mainperf->get_playlist_current_file(), Glib::FILE_TEST_EXISTS))
             {

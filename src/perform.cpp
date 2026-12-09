@@ -19,6 +19,7 @@
 //-----------------------------------------------------------------------------
 
 #include "perform.h"
+#include "playlist_utils.h"
 #include "midibus.h"
 #include "event.h"
 #include "mainwnd.h"
@@ -59,6 +60,7 @@ perform::perform()
     m_playlist_stop_mark = false;
     m_playlist_mode = false;
     m_playlist_file = "";
+    m_loop_playlist = false;
     m_playlist_nfiles = 0;
     m_playlist_current_idx = 0;
     
@@ -3709,10 +3711,28 @@ void perform::set_playlist_mode(bool mode)
     m_playlist_mode = mode;
 }
 
+
+
 bool perform::get_playlist_mode()
 {
     return m_playlist_mode;
 }
+
+
+
+void perform::set_loop_playlist(bool loop)
+{
+    m_loop_playlist = loop;
+}
+
+
+
+bool perform::get_loop_playlist()
+{
+    return m_loop_playlist;
+}
+
+
 
 void perform::set_playlist_file(const Glib::ustring& fn)
 {   
@@ -3779,4 +3799,19 @@ bool perform::set_playlist_index(int index)
     m_playlist_current_idx = index;
     
     return true;
+}
+
+bool perform::advance_playlist_index(int jmp, bool loop)
+{
+    int next_index;
+
+    if (!calculate_playlist_index(
+            m_playlist_current_idx,
+            jmp,
+            m_playlist_nfiles,
+            loop,
+            next_index))
+        return false;
+
+    return set_playlist_index(next_index);
 }

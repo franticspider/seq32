@@ -34,6 +34,7 @@ set (ProgSources
     sequence.cpp
     tempo.cpp
     tempo_utils.cpp
+    playlist_utils.cpp
     tempopopup.cpp
     userfile.cpp
 )
