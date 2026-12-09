@@ -62,7 +62,8 @@ the executable sits in `build/src/seq32`
 - **note length changing:** The resolution of modern laptops is so great now that it's quite tricky to click on the tail end of a note to change its length. Now, with mouse anywhere over a note, if you hold down the ALT key, you'll see the mouse pointer change from `CENTER_PTR` to `LEFT_PTR`, and you can click-and-drag to change the note length. NB This is only implemented for the "Fruity" mouse interaction mode (in `Tools->Options->Mouse`)
 - **pentatonic scales:** Added to the available scales
 - **Scale lock: limit note entry to current scale:** a checkbox next to the scale means that notes can only be entered that conform to the scale
-- **Midi playlist control** A new midi IN port, called "seq32 song control" receives MIDI messages for START, STOP and NEXT navigation through playlists. Midi notes 48,50,52; 60,62,64;  and 69,71,72 control these resepectively -- so on a korg NanoKeys 2 its blocks of three black notes (bottom C,D,E; middle C,D,E; and high A,B,C) that control playlist navigation. 
+- **Midi playlist control** A new midi IN port, called "seq32 song control" receives MIDI messages for START, STOP and NEXT navigation through playlists. Midi notes 48,50,52; 60,62,64;  and 69,71,72 control these resepectively -- so on a korg NanoKeys 2 its blocks of three black notes (bottom C,D,E; middle C,D,E; and high A,B,C) that control playlist navigation.
+- **Loop playlists** Option now (in Options -> Keyboard) to allow looping of playlists - when shifting through the playlist forward or backward, return to beginning or end is implemented when scrolling past last or first song
 
 
 # Incomplete experiments..
