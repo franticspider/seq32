@@ -426,7 +426,7 @@ bool mainwnd::playlist_jump(int jmp, bool a_verify)
 
     while(1)
     {
-        if(m_mainperf->set_playlist_index(m_mainperf->get_playlist_index() + jmp))
+        if(m_mainperf->advance_playlist_index(jmp, !a_verify && m_mainperf->get_loop_playlist()))
         {
             if(Glib::file_test(m_mainperf->get_playlist_current_file(), Glib::FILE_TEST_EXISTS))
             {

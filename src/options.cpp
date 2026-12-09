@@ -33,7 +33,11 @@ const int c_status_inv = 1;
 const int c_d1 = 2;
 const int c_d2 = 3;
 const int c_d3 = 4;
-enum {e_keylabelsonsequence = 9999};
+enum
+{
+    e_keylabelsonsequence = 9999,
+    e_loop_playlist = 9998
+};
 
 
 options::options (Gtk::Window & parent, perform * a_p):
@@ -327,6 +331,15 @@ options::add_keyboard_page()
     controltable->attach(*label, 6, 7, 4, 5);
     controltable->attach(*entry, 7, 8, 4, 5);
 
+    CheckButton *loop_check = manage(new CheckButton(
+                                        "Loop playlist"));
+    loop_check->signal_toggled().connect(bind(mem_fun(*this,
+                                         &options::input_callback),
+                                         (int)e_loop_playlist,
+                                         loop_check));
+    loop_check->set_active(m_perf->get_loop_playlist());
+    mainbox->pack_start(*loop_check, false, false);
+
     /*Frame for sequence toggle keys*/
     Frame* toggleframe = manage(new Frame("Sequence toggle keys"));
     toggleframe->set_border_width(4);
@@ -529,6 +542,13 @@ options::input_callback (int a_bus, Button * i_button)
         }
         return;
     }
+    
+    if (e_loop_playlist == a_bus)
+    {
+        m_perf->set_loop_playlist(input);
+        return;
+    }
+    
     m_perf->get_master_midi_bus ()->set_input (a_bus, input);
 }
 

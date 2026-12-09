@@ -335,9 +335,19 @@ optionsfile::parse( perform *a_perf )
 
         global_song_editor_horizontal_zoom = (int) flag;
     }
+    
+    /* playlist options */
+    a_perf->set_loop_playlist(false);
+
+    line_after(&file, "[playlist]");
+    if (!file.eof())
+    {
+        int loop = 0;
+        sscanf(m_line, "%d", &loop);
+        a_perf->set_loop_playlist(loop != 0);
+    }
 
     file.close();
-
     return true;
 }
 
@@ -706,6 +716,11 @@ optionsfile::write( perform *a_perf  )
 
         file << "\n";
     }
+    
+    /* playlist options */
+    file << "\n\n\n[playlist]\n";
+    file << "# Loop playlist navigation at either end (0 = off, 1 = on)\n";
+    file << (a_perf->get_loop_playlist() ? 1 : 0) << "\n";
     
     file.close();
     return true;

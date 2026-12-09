@@ -187,10 +187,13 @@ public:
     //Playlist mode
     void        set_playlist_mode(bool mode);
     bool        get_playlist_mode();
+    void        set_loop_playlist(bool loop);
+    bool        get_loop_playlist();
     void        set_playlist_file(const Glib::ustring& fn);
     Glib::ustring get_playlist_current_file();
     int         get_playlist_index();
     bool        set_playlist_index(int index);
+    bool        advance_playlist_index(int jmp, bool loop);
 
     unsigned int        m_key_playlist_next;
     unsigned int        m_key_playlist_prev;
@@ -203,6 +206,7 @@ private:
 
     //Playlist mode
     bool m_playlist_mode;
+    bool m_loop_playlist;
     Glib::ustring m_playlist_file;
     int m_playlist_nfiles;
     int m_playlist_current_idx;
